@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日常提醒 · 波哥版</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- 农历库（在线加载；想离线用，把该文件下载到 libs/ 后改这个路径） -->
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript/lunar.js"></script>
+</head>
+<body>
+  <header>
+    <h1>日常提醒</h1>
+    <p id="todayLunar" class="lunar">加载中…</p>
+  </header>
+
+  <main>
+    <!-- 提醒 -->
+    <section class="card">
+      <h2>📌 今日提醒</h2>
+      <form id="reminderForm" class="row">
+        <input id="reminderText" type="text" placeholder="写点要提醒的事…" required />
+        <input id="reminderTime" type="time" />
+        <button type="submit">添加</button>
+      </form>
+      <ul id="reminderList" class="list"></ul>
+    </section>
+
+    <!-- 习惯打卡 -->
+    <section class="card">
+      <h2>✅ 习惯打卡</h2>
+      <form id="habitForm" class="row">
+        <input id="habitName" type="text" placeholder="新习惯，如：喝水" required />
+        <button type="submit">添加</button>
+      </form>
+      <ul id="habitList" class="list"></ul>
+    </section>
+
+    <!-- 生日 / 农历 -->
+    <section class="card">
+      <h2>🎂 生日 &amp; 农历</h2>
+      <form id="birthdayForm" class="row">
+        <input id="birthdayName" type="text" placeholder="谁" required />
+        <input id="birthdayDate" type="date" required />
+        <button type="submit">添加</button>
+      </form>
+      <ul id="birthdayList" class="list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <button id="exportBtn">⬇ 导出数据</button>
+    <button id="importBtn">⬆ 导入数据</button>
+    <input id="importFile" type="file" accept="application/json" hidden />
+    <button id="notifyBtn">🔔 开启通知</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
